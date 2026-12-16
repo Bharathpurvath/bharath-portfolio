@@ -99,7 +99,7 @@
           <p><strong>Limits.</strong> Whole-trace results are detection, not prediction: the failure evidence is often already in the trace, so the first-20-lines figure is the one to quote. The published split is random over traces, so the same job can appear in training and test, which flatters every model including the baselines. Labels are per block trace and were assigned by hand-written rules. It is one system and one workload: nothing here transfers without retraining. This is a rebuild of a 2023 data-science internship project at Shiash Info Solutions, on public data; it does not use the company's data or claim the company's results.</p>
           <div class="case-figures" style="margin-top:2.5rem;">
             <figure style="margin:0 0 2rem;">
-              <img src="figures/template_signal.png" alt="Bar chart: the share of blocks containing each log event that ended in failure, with the warning about a block that could not be deleted at 96 percent." style="width:100%;height:auto;border:1px solid #d8d8d8;border-radius:6px;">
+              <img src="https://raw.githubusercontent.com/Bharathpurvath/hdfs-downtime-prediction/main/figures/template_signal.png" alt="Bar chart: the share of blocks containing each log event that ended in failure, with the warning about a block that could not be deleted at 96 percent." style="width:100%;height:auto;border:1px solid #d8d8d8;border-radius:6px;">
               <figcaption style="font-size:0.85rem;color:#555;margin-top:0.6rem;">Which log events come with failure. The warning that a block could not be deleted appears in 5,345 blocks, and 95.9% of those failed.</figcaption>
             </figure>
             <figure style="margin:0 0 2rem;">
@@ -120,4 +120,3 @@
   <script src="../../script.js" defer></script>
 </body>
 </html>
-
