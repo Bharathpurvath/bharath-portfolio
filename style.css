@@ -64,3 +64,10 @@
 .launch-fix{color:#a66823}
 .launch-good{color:#5d8651}
 .launch-preview-foot{display:flex;justify-content:space-between;gap:10px;margin-top:6px;padding-top:10px;border-top:1px solid #e8e4f1;color:#777087;font: .48rem var(--mono);letter-spacing:.04em}
+
+/* breadcrumb trail */
+.breadcrumb{display:flex;align-items:center;gap:9px;padding-top:22px;color:var(--muted);font-family:var(--mono);font-size:.62rem;letter-spacing:.09em;text-transform:uppercase}
+.breadcrumb a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent}
+.breadcrumb a:hover{border-bottom-color:currentColor}
+.breadcrumb-sep{color:var(--line)}
+.breadcrumb [aria-current]{color:var(--muted)}
