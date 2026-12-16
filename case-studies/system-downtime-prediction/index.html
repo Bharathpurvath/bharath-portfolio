@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1e9">
+  <meta name="description" content="A data science case study by Bharath B: predicting failed HDFS block writes from log data on the public HDFS_v1 benchmark, with Python, pandas and scikit-learn.">
+  <meta name="author" content="Bharath B">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://bharathpurvath.github.io/bharath-portfolio/case-studies/system-downtime-prediction/">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bharath B">
+  <meta property="og:url" content="https://bharathpurvath.github.io/bharath-portfolio/case-studies/system-downtime-prediction/">
+  <meta property="og:title" content="Predicting System Downtime from Logs | Case Study by Bharath B">
+  <meta property="og:description" content="A data science case study by Bharath B: predicting failed HDFS block writes from log data on the public HDFS_v1 benchmark, with Python, pandas and scikit-learn.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Predicting System Downtime from Logs | Case Study by Bharath B">
+  <meta name="twitter:description" content="A data science case study by Bharath B: predicting failed HDFS block writes from log data on the public HDFS_v1 benchmark, with Python, pandas and scikit-learn.">
+  <title>Predicting System Downtime from Logs | Case Study by Bharath B</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": "https://bharathpurvath.github.io/bharath-portfolio/case-studies/system-downtime-prediction/#article",
+  "headline": "Predicting System Downtime from Logs | Case Study by Bharath B",
+  "description": "A data science case study by Bharath B: predicting failed HDFS block writes from log data on the public HDFS_v1 benchmark, with Python, pandas and scikit-learn.",
+  "url": "https://bharathpurvath.github.io/bharath-portfolio/case-studies/system-downtime-prediction/",
+  "mainEntityOfPage": "https://bharathpurvath.github.io/bharath-portfolio/case-studies/system-downtime-prediction/",
+  "datePublished": "2026-12-16",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "@id": "https://bharathpurvath.github.io/bharath-portfolio/about.html#person",
+    "name": "Bharath B",
+    "url": "https://bharathpurvath.github.io/bharath-portfolio/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://bharathpurvath.github.io/bharath-portfolio/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Case study",
+      "item": "https://bharathpurvath.github.io/bharath-portfolio/case-studies/system-downtime-prediction/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="wordmark" href="../../index.html" aria-label="Bharath home">B<span>/</span>B</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu <span aria-hidden="true">+</span></button>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <a href="../../index.html#work">Work</a><a href="../../index.html#data-work">Data analytics</a><a href="../../index.html#marketing-work">Digital marketing</a><a href="../../index.html#collections">Labs</a><a href="../../about.html">About</a><a href="../../index.html#experience">Experience</a><a href="../../index.html#contact">Contact</a>
+      </nav>
+      <a class="availability" href="mailto:Bharath.dev040402@gmail.com"><span></span> Open to opportunities</a>
+    </div>
+  </header>
+  <main id="main">
+    <nav class="breadcrumb page-wrap" aria-label="Breadcrumb">
+      <a href="../../index.html">Home</a><span class="breadcrumb-sep" aria-hidden="true">/</span><span aria-current="page">Case study</span>
+    </nav>
+    <section class="hero page-wrap">
+      <div class="hero-kicker"><span class="mono">DATA SCIENCE CASE STUDY</span><span class="kicker-line"></span><span class="mono">BY BHARATH B</span></div>
+      <div class="hero-copy">
+        <h1>Predicting system<br><span class="serif-accent">downtime from logs</span><span class="period">.</span></h1>
+        <p class="hero-intro">A case study by Bharath B. Rebuild of a 2023 internship project, on a public benchmark, with the numbers recorded.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="https://github.com/Bharathpurvath/hdfs-downtime-prediction" target="_blank" rel="noopener noreferrer">Code and README <span aria-hidden="true">&#8599;</span></a>
+        </div>
+      </div>
+    </section>
+    <section class="section-pad about-section">
+      <div class="page-wrap about-grid">
+        <div><p class="section-index mono">01 / QUESTION</p><h2>Can a few lines of log<br><span class="serif-accent">call the failure?</span></h2></div>
+        <div class="about-copy">
+          <p class="about-lead">Can a machine tell from a few lines of log that a block write is going to fail, before it fails?</p>
+          <p><strong>Data.</strong> HDFS_v1 from Loghub: 575,061 block traces from a Hadoop cluster, 11.2 million log lines, 16,838 of them failed writes (2.93%). A public benchmark, used under its research licence with attribution. Splits as published: 460,048 train, 57,506 dev, 57,507 test.</p>
+          <p><strong>Method.</strong> Each log line is reduced to a message template by removing ids, addresses and numbers, and each block becomes a count of the 31 templates that occur often enough to model. Baselines are an always-normal predictor and a single-template rule; the models are logistic regression, random forest and gradient boosting, all class-weighted because failures are 2.9% of blocks. The decision threshold is tuned on the dev split and applied once to test. Two settings: the whole trace, and the first 20 log lines only.</p>
+          <p><strong>Findings.</strong> On the whole trace, gradient boosting caught all 1,684 failures in the test set with 11 false alarms (precision 0.994, recall 1.000, F1 0.997). Given only the first 20 log lines, it caught 1,389 of 1,684 (82.5%) with 22 false alarms (precision 0.984, F1 0.898). Predicting normal for everything scores 97.1% accuracy and catches nothing, which is why accuracy is not the metric here. The strongest single signal is a warning that a block could not be deleted, present in 5,345 blocks, 95.9% of which failed.</p>
+          <p><strong>Limits.</strong> Whole-trace results are detection, not prediction: the failure evidence is often already in the trace, so the first-20-lines figure is the one to quote. The published split is random over traces, so the same job can appear in training and test, which flatters every model including the baselines. Labels are per block trace and were assigned by hand-written rules. It is one system and one workload: nothing here transfers without retraining. This is a rebuild of a 2023 data-science internship project at Shiash Info Solutions, on public data; it does not use the company's data or claim the company's results.</p>
+          <div class="case-figures" style="margin-top:2.5rem;">
+            <figure style="margin:0 0 2rem;">
+              <img src="figures/template_signal.png" alt="Bar chart: the share of blocks containing each log event that ended in failure, with the warning about a block that could not be deleted at 96 percent." style="width:100%;height:auto;border:1px solid #d8d8d8;border-radius:6px;">
+              <figcaption style="font-size:0.85rem;color:#555;margin-top:0.6rem;">Which log events come with failure. The warning that a block could not be deleted appears in 5,345 blocks, and 95.9% of those failed.</figcaption>
+            </figure>
+            <figure style="margin:0 0 2rem;">
+              <img src="figures/pr_curve_early.png" alt="Precision-recall curves for the rule baseline, logistic regression, gradient boosting and random forest on the first 20 log lines of each trace." style="width:100%;height:auto;border:1px solid #d8d8d8;border-radius:6px;">
+              <figcaption style="font-size:0.85rem;color:#555;margin-top:0.6rem;">Early warning: precision against recall when the model sees only the first 20 log lines of each trace. The dot marks the operating point, precision 0.98 at recall 0.82.</figcaption>
+            </figure>
+            <figure style="margin:0 0 2rem;">
+              <img src="figures/confusion_early.png" alt="Confusion matrix for gradient boosting on the first 20 log lines: 55,801 normal blocks correctly cleared, 22 false alarms, 295 failures missed, 1,389 caught." style="width:100%;height:auto;border:1px solid #d8d8d8;border-radius:6px;">
+              <figcaption style="font-size:0.85rem;color:#555;margin-top:0.6rem;">The same run as a confusion matrix: 1,389 of 1,684 failing blocks caught, 22 false alarms out of 57,507.</figcaption>
+            </figure>
+          </div>
+          <p>Back to <a href="../../index.html#data-work">all data analytics case studies</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="page-wrap footer-inner"><a class="wordmark" href="../../index.html">B<span>/</span>B</a><p>Professional profile of Bharath B · Chennai, India</p><div><a href="https://github.com/Bharathpurvath" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="../../index.html">Portfolio home ↗</a></div></div></footer>
+  <script src="../../script.js" defer></script>
+</body>
+</html>
+
