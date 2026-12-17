@@ -11,15 +11,17 @@ permissions:
   pages: write
   id-token: write
 
+# Pushes queue instead of cancelling each other. A cancelled run can leave the
+# deploy step with no artifact to publish, which fails the run silently.
 concurrency:
   group: github-pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -35,4 +37,16 @@ jobs:
 
       - name: Deploy to GitHub Pages
         id: deployment
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+
+      # GitHub's artifact metadata lookup sometimes fails right after the upload
+      # ("No artifacts named 'github-pages' were found"). One retry self-heals it.
+      - name: Pause before retry
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 20
+
+      - name: Deploy to GitHub Pages (retry)
+        id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
